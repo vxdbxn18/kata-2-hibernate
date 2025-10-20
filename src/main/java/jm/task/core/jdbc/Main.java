@@ -5,15 +5,22 @@ import jm.task.core.jdbc.service.UserServiceImpl;
 
 public class Main {
     public static void main(String[] args) {
-        UserService userService = new UserServiceImpl();
+        UserService service = new UserServiceImpl();
 
-        userService.createUsersTable();
-        userService.saveUser("Ivan", "Ivanov", (byte) 25);
-        userService.saveUser("Petr", "Petrov", (byte) 30);
+        service.createUsersTable();
 
-        userService.getAllUsers().forEach(user -> System.out.println(user.getName() + " " + user.getLastName()));
+        service.saveUser("Ivan", "Ivanov", (byte) 25);
+        System.out.println("User с именем — Ivan добавлен в базу данных");
+        service.saveUser("Petr", "Petrov", (byte) 30);
+        System.out.println("User с именем — Petr добавлен в базу данных");
+        service.saveUser("Sidor", "Sidorov", (byte) 40);
+        System.out.println("User с именем — Sidor добавлен в базу данных");
+        service.saveUser("Anna", "Smirnova", (byte) 22);
+        System.out.println("User с именем — Anna добавлен в базу данных");
 
-        userService.cleanUsersTable();
-        userService.dropUsersTable();
+        service.getAllUsers().forEach(System.out::println);
+
+        service.cleanUsersTable();
+        service.dropUsersTable();
     }
 }
